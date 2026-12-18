@@ -51,6 +51,11 @@ class WebRtcMedia(
   private val factory: PeerConnectionFactory by lazy {
     val options =
         PeerConnectionFactory.Options().apply {
+          // The default Android network monitor only lists networks known to
+          // ConnectivityManager. A phone that provides the hotspot has no such network for
+          // its own hotspot interface, so it offered no usable address and media never
+          // arrived. Enumerating interfaces directly includes it.
+          disableNetworkMonitor = true
           // LAN only: never gather on mobile data, VPN or loopback.
           networkIgnoreMask =
               PeerConnectionFactory.Options.ADAPTER_TYPE_CELLULAR or

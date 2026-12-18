@@ -24,7 +24,7 @@ adb install -r .\android\app\build\outputs\apk\release\app-release.apk
 3. Phone B: **Join a room**, then tap the host, or type its address, port and room ID.
 4. Phone B: **Call**. Phone A: **Accept**.
 
-Android 8.0 (API 26) or newer. Phone ABIs: `arm64-v8a`, `armeabi-v7a`. The reviewed test APK also includes `x86_64` for emulator testing.
+Android 8.0 (API 26) or newer. Phone ABIs: `arm64-v8a`, `armeabi-v7a`. The 17 December review build also included `x86_64` for emulator testing; the current APK does not (use the `-PreactNativeArchitectures` argument below if you need it).
 
 ## Build
 
@@ -135,22 +135,22 @@ reloading JavaScript shuts the session down and releases camera and microphone.
 
 ## Verification status
 
-As of 17 December 2026:
+As of 18 December 2026:
 
 - Built, unit tested and linted. Details in [docs/TESTING.md](docs/TESTING.md).
-- Installed and cold-started the standalone release on an Android 14 x86_64 emulator.
-  Both Host and Client exchanged WebRTC audio and video with a local test peer using synthetic media.
-  A forced signaling disconnect was followed by room rejoin and successful redial.
-- A physical Android 12 phone and an emulator completed a video call over Wi-Fi, recovered from a
-  Wi-Fi interruption and redialled. Audio was not checked.
-- **Two physical phones still required.** Check actual voices, cameras, permissions, NSD,
-  Wi-Fi and hotspot routing, interruptions and device-specific lifecycle behavior.
+- Two physical phones (Realme RMX2161 Android 12 and itel S681LN Android 13) completed calls with
+  video and audio both ways on router Wi-Fi, and on a phone hotspot after a fix to network
+  enumeration. Discovery, typed-address join, reject and accept, camera switch, mute, camera off,
+  Wi-Fi loss and recovery, backgrounding and call cleanup were checked. See TESTING.md for what was
+  and was not repeated on the final build.
+- Not tested: operation with no internet at all, a third phone in a busy room, and an incoming
+  phone call during a call.
 
 | Release APK | |
 |---|---|
 | Path | `android/app/build/outputs/apk/release/app-release.apk` |
-| Size | 76,693,550 bytes (73.1 MiB) |
-| SHA-256 | `410952b70c8188cbb6ea55284830888bfd9517d687285326502716f7713a94b4` |
+| Size | 46,997,588 bytes (44.8 MiB), arm64-v8a and armeabi-v7a |
+| SHA-256 | `7d0531cf4c08fc4f4bf964fe14a26c3e2d8a6c30f79f2c1373b4622dedee3b7f` |
 | Package | `com.locallink.app` 1.0, min SDK 26, target SDK 36 |
 
 A rebuild produces a different hash, because native libraries embed build paths. Record the hash
